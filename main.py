@@ -1,6 +1,5 @@
 from fastapi import FastAPI
-from routers.user_router import router as user_router
-from routers.file_router import router as file_router
+from routers import file_router, user_router, profile_router, order_router
 
 app = FastAPI(
     title="FastAPI Reference",
@@ -8,8 +7,10 @@ app = FastAPI(
 )
 
 # Register Routers
-app.include_router(user_router, prefix="/users", tags=["Users"])
-app.include_router(file_router, prefix="/files", tags=["Files"])
+app.include_router(file_router.router)
+app.include_router(user_router.router)
+app.include_router(profile_router.router)
+app.include_router(order_router.router)
 
 
 @app.get("/")

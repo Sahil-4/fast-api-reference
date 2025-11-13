@@ -3,7 +3,7 @@ from fastapi.responses import FileResponse
 from services.file_service import get_file_service, FileService
 from dependencies.auth import get_token
 
-router = APIRouter()
+router = APIRouter(prefix="/media", tags=["Media"])
 
 
 @router.post("/upload")
